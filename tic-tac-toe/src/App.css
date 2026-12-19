@@ -1,0 +1,80 @@
+.app-bg {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(99,32,230,0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(236,72,153,0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(14,165,233,0.1) 0%, transparent 70%),
+    #0d0d1a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background dots */
+.app-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.phone-frame {
+  width: 400px;
+  min-height: 820px;
+  max-height: 820px;
+  background: #12122a;
+  border-radius: 48px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 0 0 8px rgba(255,255,255,0.02),
+    0 40px 100px rgba(0,0,0,0.7),
+    0 0 80px rgba(99,32,230,0.12);
+}
+
+/* Connection badge */
+.conn-badge {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.conn-on  { background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.35); color: #4ade80; }
+.conn-off { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.35); color: #f87171; }
+.conn-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  animation: connBlink 1.5s ease-in-out infinite;
+}
+.conn-on  .conn-dot { background: #4ade80; }
+.conn-off .conn-dot { background: #f87171; animation: none; }
+@keyframes connBlink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+@media (max-width: 430px) {
+  .phone-frame {
+    width: 100vw;
+    min-height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  .app-bg { align-items: flex-start; }
+}

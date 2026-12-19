@@ -1,0 +1,172 @@
+.lb-screen { gap: 0; padding-bottom: 20px; }
+
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; opacity: 0.3; z-index: 0; }
+.blob-1 { width: 220px; height: 220px; background: radial-gradient(circle, #7c3aed, transparent 70%); top: -60px; left: -60px; }
+.blob-2 { width: 180px; height: 180px; background: radial-gradient(circle, #db2777, transparent 70%); bottom: 100px; right: -40px; }
+
+.nav-title { font-size: 17px; font-weight: 800; color: #fff; }
+
+/* Search */
+.lb-search-wrap {
+  width: 100%;
+  padding: 16px 16px 0;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.lb-search { border-radius: 50px !important; }
+
+/* Stats pills */
+.lb-stats-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 0;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.lb-stat-pill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+}
+.lsp-val   { font-size: 16px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+.lsp-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; text-transform: uppercase; }
+
+.lb-player-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.lb-games { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.3); }
+
+/* Podium */
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 20px 0;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.podium-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 110px;
+}
+.crown { font-size: 22px; animation: bounce 1.5s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+.podium-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  border: 3px solid transparent;
+}
+.av-1 { background: linear-gradient(135deg,#facc15,#f59e0b); border-color: #facc15; box-shadow: 0 0 20px rgba(250,204,21,0.5); width: 64px; height: 64px; font-size: 28px; }
+.av-2 { background: linear-gradient(135deg,#94a3b8,#64748b); border-color: #94a3b8; }
+.av-3 { background: linear-gradient(135deg,#c2874b,#92400e); border-color: #c2874b; }
+
+.podium-name { font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.8); text-align: center; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-wins { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); }
+
+.podium-bar {
+  font-size: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px 10px 0 0;
+  padding-top: 8px;
+}
+.bar-1 { background: rgba(250,204,21,0.15); border: 1px solid rgba(250,204,21,0.3); height: 70px; }
+.bar-2 { background: rgba(148,163,184,0.1); border: 1px solid rgba(148,163,184,0.2); height: 50px; }
+.bar-3 { background: rgba(194,135,75,0.1); border: 1px solid rgba(194,135,75,0.2); height: 36px; }
+
+/* List */
+.lb-list-wrap {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  padding: 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.lb-header-row {
+  display: flex;
+  align-items: center;
+  padding: 0 14px 4px;
+  gap: 8px;
+}
+.lh-rank  { width: 32px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; }
+.lh-name  { flex: 1; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; }
+.lh-stat  { width: 48px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.3); text-align: center; letter-spacing: 1px; text-transform: uppercase; }
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  gap: 8px;
+  transition: background 0.2s;
+  animation: slideIn 0.3s ease both;
+}
+.lb-row:hover { background: rgba(255,255,255,0.08); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.lb-top-1 { background: rgba(250,204,21,0.08); border-color: rgba(250,204,21,0.25); }
+.lb-top-2 { background: rgba(148,163,184,0.06); border-color: rgba(148,163,184,0.2); }
+.lb-top-3 { background: rgba(194,135,75,0.06); border-color: rgba(194,135,75,0.2); }
+
+.lb-rank  { width: 32px; font-size: 18px; text-align: center; flex-shrink: 0; }
+.lb-player { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lb-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+.lb-pname { font-size: 15px; font-weight: 800; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.lb-stat { width: 48px; text-align: center; font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.6); }
+.win-stat  { color: #4ade80; }
+.loss-stat { color: #f87171; }
+
+.lb-winrate-wrap { width: 48px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.lb-bar-bg   { width: 36px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.lb-bar-fill { height: 100%; background: linear-gradient(90deg,#60a5fa,#a78bfa); border-radius: 2px; transition: width 0.6s ease; }
+
+/* Empty */
+.lb-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; flex: 1; padding: 60px 20px;
+}
+.lb-empty-icon { font-size: 60px; opacity: 0.4; }
+.lb-empty-text { font-size: 20px; font-weight: 900; color: rgba(255,255,255,0.4); }
+.lb-empty-sub  { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.25); text-align: center; }

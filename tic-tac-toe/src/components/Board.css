@@ -1,0 +1,103 @@
+.board-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px;
+  width: 310px;
+  height: 310px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 28px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.3);
+}
+
+.cell {
+  border-radius: 18px;
+  border: 1.5px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.05);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px;
+  font-weight: 900;
+  transition: background 0.2s, transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cell-empty:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+  transform: scale(1.04);
+}
+.cell-empty:hover .cell-hover-glow {
+  opacity: 1;
+}
+
+.cell-hover-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+/* X */
+.cell-x {
+  background: rgba(244,114,182,0.1);
+  border-color: rgba(244,114,182,0.35);
+}
+.cell-x .cell-sym {
+  color: #f472b6;
+  text-shadow: 0 0 20px rgba(244,114,182,0.7);
+}
+
+/* O */
+.cell-o {
+  background: rgba(96,165,250,0.1);
+  border-color: rgba(96,165,250,0.35);
+}
+.cell-o .cell-sym {
+  color: #60a5fa;
+  text-shadow: 0 0 20px rgba(96,165,250,0.7);
+}
+
+/* Win */
+.cell-win.cell-x {
+  background: rgba(244,114,182,0.22);
+  border-color: #f472b6;
+  box-shadow: 0 0 24px rgba(244,114,182,0.45), inset 0 0 16px rgba(244,114,182,0.15);
+  animation: winFlash 0.5s ease;
+}
+.cell-win.cell-o {
+  background: rgba(96,165,250,0.22);
+  border-color: #60a5fa;
+  box-shadow: 0 0 24px rgba(96,165,250,0.45), inset 0 0 16px rgba(96,165,250,0.15);
+  animation: winFlash 0.5s ease;
+}
+
+@keyframes winFlash {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.14); }
+  60%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.cell-sym {
+  display: block;
+  animation: popIn 0.28s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes popIn {
+  from { transform: scale(0) rotate(-25deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
