@@ -1,6 +1,9 @@
+
 import { io } from 'socket.io-client'
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:3001'
+const SERVER_URL =
+  import.meta.env.VITE_SERVER_URL ||
+  'https://ttt-2-5lgb.onrender.com'
 
 let socket = null
 
@@ -11,15 +14,22 @@ export function getSocket() {
       transports: ['websocket', 'polling'],
     })
   }
+
   return socket
 }
 
 export function connectSocket() {
   const s = getSocket()
-  if (!s.connected) s.connect()
+
+  if (!s.connected) {
+    s.connect()
+  }
+
   return s
 }
 
 export function disconnectSocket() {
-  if (socket?.connected) socket.disconnect()
+  if (socket?.connected) {
+    socket.disconnect()
+  }
 }
