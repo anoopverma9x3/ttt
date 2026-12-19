@@ -1,35 +1,49 @@
+
 import { useState, useEffect } from 'react'
-import HomeScreen        from './components/HomeScreen'
-import GameScreen        from './components/GameScreen'
+import HomeScreen from './components/HomeScreen'
+import GameScreen from './components/GameScreen'
 import LeaderboardScreen from './components/LeaderboardScreen'
-import RoomScreen        from './components/RoomScreen'
-import SettingsScreen    from './components/SettingsScreen'
-import { connectSocket, getSocket } from './services/socket'
+import RoomScreen from './components/RoomScreen'
+import SettingsScreen from './components/SettingsScreen'
+import { connectSocket } from './services/socket'
 import './App.css'
 
 export default function App() {
-  const [screen,      setScreen]      = useState('home')
-  const [gameConfig,  setGameConfig]  = useState(null)
+  const [screen, setScreen] = useState('home')
+  const [gameConfig, setGameConfig] = useState(null)
   const [leaderboard, setLeaderboard] = useState([])
-  const [connected,   setConnected]   = useState(false)
+  const [connected, setConnected] = useState(false)
 
   useEffect(() => {
     const s = connectSocket()
-    s.on('connect',    () => setConnected(true))
-    s.on('disconnect', () => setConnected(false))
-    s.on('leaderboard:update', setLeaderboard)
 
-    fetch('https://ttt-2-5lgb.onrender.com/')
-      .then(r => r.json()).then(setLeaderboard).catch(() => {})
+    const handleConnect = () => setConnected(true)
+    const handleDisconnect = () => setConnected(false)
+    const handleLeaderboard = (data) => setLeaderboard(data)
+
+    s.on('connect', handleConnect)
+    s.on('disconnect', handleDisconnect)
+    s.on('leaderboard:update', handleLeaderboard)
+
+    fetch('https://ttt-2-5lgb.onrender.com/leaderboard')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch leaderboard')
+        return res.json()
+      })
+      .then(setLeaderboard)
+      .catch(err => console.error('Leaderboard error:', err))
 
     return () => {
-      s.off('connect')
-      s.off('disconnect')
-      s.off('leaderboard:update')
+      s.off('connect', handleConnect)
+      s.off('disconnect', handleDisconnect)
+      s.off('leaderboard:update', handleLeaderboard)
     }
   }, [])
 
-  const startGame = (config) => { setGameConfig(config); setScreen('game') }
+  const startGame = (config) => {
+    setGameConfig(config)
+    setScreen('game')
+  }
 
   return (
     <div className="app-bg">
@@ -39,11 +53,33 @@ export default function App() {
       </div>
 
       <div className="phone-frame">
-        {screen === 'home'        && <HomeScreen onStart={startGame} onLeaderboard={() => setScreen('leaderboard')} onRoom={() => setScreen('room')} onSettings={() => setScreen('settings')} />}
-        {screen === 'game'        && <GameScreen config={gameConfig} onHome={() => setScreen('home')} />}
-        {screen === 'leaderboard' && <LeaderboardScreen leaderboard={leaderboard} onBack={() => setScreen('home')} />}
-        {screen === 'room'        && <RoomScreen onBack={() => setScreen('home')} onStart={startGame} />}
-        {screen === 'settings'    && <SettingsScreen onBack={() => setScreen('home')} />}
+        {screen === 'home' && (
+          <HomeScreen
+            onStart={startGame}
+            onLeaderboard={() => setScreen('leaderboard')}
+            onRoom={() => setScreen('room')}
+            onSettings={() => setScreen('settings')}
+          />
+        )}
+
+        {screen === 'game' && (
+          <GameScreen config={gameConfig} onHome={() => setScreen('home')} />
+        )}
+
+        {screen === 'leaderboard' && (
+          <LeaderboardScreen
+            leaderboard={leaderboard}
+            onBack={() => setScreen('home')}
+          />
+        )}
+
+        {screen === 'room' && (
+          <RoomScreen onBack={() => setScreen('home')} onStart={startGame} />
+        )}
+
+        {screen === 'settings' && (
+          <SettingsScreen onBack={() => setScreen('home')} />
+        )}
       </div>
     </div>
   )
