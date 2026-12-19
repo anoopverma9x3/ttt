@@ -6,6 +6,7 @@ import cors from 'cors'
 const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:4173',
+  'https://ttt-3-jvow.onrender.com/',
   // Add your Vercel URL here after deploying, e.g.:
   // 'https://tic-tac-toe-xyz.vercel.app',
   /https:\/\/.*\.vercel\.app$/,   // allow all vercel preview URLs
