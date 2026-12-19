@@ -19,7 +19,7 @@ export default function App() {
     s.on('disconnect', () => setConnected(false))
     s.on('leaderboard:update', setLeaderboard)
 
-    fetch('http://localhost:3001/leaderboard')
+    fetch('https://ttt-2-5lgb.onrender.com/')
       .then(r => r.json()).then(setLeaderboard).catch(() => {})
 
     return () => {
